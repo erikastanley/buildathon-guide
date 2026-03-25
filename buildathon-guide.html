@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your First App with AI — AI Queens Buildathon Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:     #faf6f0;
+    --warm-white:#fff9f4;
+    --terracotta:#d4634a;
+    --terra-lt:  #e8856f;
+    --terra-pale:#fce8e2;
+    --teal:      #3d8c8c;
+    --teal-lt:   #5aafaf;
+    --teal-pale: #e0f2f2;
+    --gold:      #c9943a;
+    --gold-pale: #fdf3e0;
+    --ink:       #1f1510;
+    --ink-med:   rgba(31,21,16,0.65);
+    --ink-faint: rgba(31,21,16,0.4);
+    --border:    rgba(31,21,16,0.1);
+    --shadow:    0 2px 20px rgba(31,21,16,0.08);
+    --shadow-md: 0 4px 32px rgba(31,21,16,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--terracotta);
+    padding: 80px 40px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 80%, rgba(255,255,255,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 15%, rgba(255,220,180,0.18) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-crown {
+    font-size: 28px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.1em;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.1s forwards;
+  }
+  .hero h1 em { font-style: italic; color: rgba(255,255,255,0.85); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    margin: 0 auto 32px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.2s forwards;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.3s forwards;
+  }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12.5px; font-weight: 500;
+    color: #fff;
+  }
+
+  /* ── STICKY NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,246,240,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--terracotta);
+    padding: 0 40px;
+  }
+  .nav-inner {
+    max-width: 920px; margin: 0 auto;
+    display: flex; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a {
+    display: block; padding: 13px 15px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--ink-med); text-decoration: none;
+    white-space: nowrap; border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-inner a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 40px; }
+  section { padding: 72px 0 52px; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--ink); margin-bottom: 18px;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-intro { font-size: 1.05rem; color: var(--ink-med); max-width: 640px; margin-bottom: 36px; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .callout.terra  { background: var(--terra-pale);  border-left: 4px solid var(--terracotta); }
+  .callout.teal   { background: var(--teal-pale);   border-left: 4px solid var(--teal); }
+  .callout.gold   { background: var(--gold-pale);   border-left: 4px solid var(--gold); }
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .callout-body p, .callout-body ul { font-size: 14px; color: var(--ink-med); }
+  .callout-body ul { padding-left: 18px; }
+  .callout-body li { margin-bottom: 5px; }
+  .callout-body a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+  .callout-body a:hover { text-decoration: underline; }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 2px; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 0 20px; align-items: stretch; }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-num {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--terracotta); color: #fff;
+    font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(212,99,74,0.35);
+  }
+  .step-line {
+    width: 2px; flex: 1;
+    background: linear-gradient(to bottom, var(--terracotta), rgba(212,99,74,0.15));
+    margin: 6px 0;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-content {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif; font-size: 1.22rem;
+    font-weight: 700; color: var(--ink); margin-bottom: 10px;
+  }
+  .step-body { font-size: 15px; color: var(--ink-med); }
+  .step-body p { margin-bottom: 10px; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body ol, .step-body ul { padding-left: 20px; font-size: 14.5px; color: var(--ink-med); margin: 8px 0; }
+  .step-body li { margin-bottom: 6px; }
+  .step-body strong { color: var(--ink); }
+
+  /* ── CHIPS / BUTTONS ── */
+  .link-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--terracotta); color: #fff;
+    text-decoration: none; border-radius: 8px;
+    padding: 9px 16px; font-size: 13px; font-weight: 600;
+    margin: 8px 4px 4px 0;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(212,99,74,0.25);
+  }
+  .link-chip:hover { background: var(--terra-lt); transform: translateY(-1px); }
+  .link-chip.teal-chip {
+    background: var(--teal); color: #fff;
+    box-shadow: 0 2px 8px rgba(61,140,140,0.25);
+  }
+  .link-chip.teal-chip:hover { background: var(--teal-lt); }
+  .link-chip.outline {
+    background: transparent; border: 2px solid var(--terracotta); color: var(--terracotta);
+    box-shadow: none;
+  }
+  .link-chip.outline:hover { background: var(--terra-pale); }
+
+  /* ── SNIPPET ── */
+  .snippet {
+    background: #f0ebe4; border: 1px solid rgba(31,21,16,0.12);
+    border-radius: 8px; padding: 12px 16px;
+    font-family: 'Courier New', monospace; font-size: 13px;
+    color: var(--terracotta); margin: 10px 0; word-break: break-all;
+  }
+
+  /* ── TOOLS GRID ── */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px; margin-top: 8px;
+  }
+  .tool-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .tool-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .tool-card-phase { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+  .ph1 { color: var(--terracotta); }
+  .ph2 { color: var(--teal); }
+  .ph3 { color: var(--gold); }
+  .tool-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 7px; }
+  .tool-desc { font-size: 13px; color: var(--ink-med); margin-bottom: 12px; line-height: 1.55; }
+  .tool-link { font-size: 13px; font-weight: 600; color: var(--terracotta); text-decoration: none; }
+  .tool-link:hover { text-decoration: underline; }
+
+  /* ── APP OPTIONS ── */
+  .app-options {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px; margin: 28px 0;
+  }
+  .app-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .app-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .app-emoji { font-size: 30px; margin-bottom: 10px; }
+  .app-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 7px; }
+  .app-problem { font-size: 13px; color: var(--ink-faint); margin-bottom: 10px; font-style: italic; line-height: 1.5; }
+  .app-solution { font-size: 13.5px; color: var(--ink-med); line-height: 1.55; }
+
+  /* ── TIPS GRID ── */
+  .tips-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px; margin-top: 8px;
+  }
+  .tip-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .tip-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .tip-letter {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--terra-pale); color: var(--terracotta);
+    font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+  }
+  .tip-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .tip-card p { font-size: 13.5px; color: var(--ink-med); line-height: 1.6; }
+
+  /* ── TEAL BAND ── */
+  .teal-band {
+    background: var(--teal);
+    padding: 56px 40px;
+    text-align: center;
+    color: #fff;
+  }
+  .teal-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; margin-bottom: 12px;
+  }
+  .teal-band h2 em { font-style: italic; }
+  .teal-band p { font-size: 1.05rem; color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 28px; }
+  .teal-band-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .teal-band-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff; text-decoration: none;
+    padding: 10px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .teal-band-link:hover { background: rgba(255,255,255,0.25); }
+  .teal-band-link.white {
+    background: #fff; color: var(--teal); border-color: #fff;
+  }
+  .teal-band-link.white:hover { background: rgba(255,255,255,0.9); }
+
+  /* ── DIVIDER ── */
+  hr.fancy {
+    border: none; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 36px 0;
+  }
+
+  /* ── PUBLISH NOTICE BAND ── */
+  .publish-band {
+    background: var(--gold-pale);
+    border-top: 1px solid rgba(201,148,58,0.2);
+    border-bottom: 1px solid rgba(201,148,58,0.2);
+    padding: 28px 40px;
+  }
+  .publish-band-inner {
+    max-width: 920px; margin: 0 auto;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .publish-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .publish-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+  }
+  .publish-body p { font-size: 14.5px; color: var(--ink-med); max-width: 680px; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--terracotta);
+    text-align: center;
+    padding: 88px 40px;
+    position: relative; overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 110%, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .closing-crown { font-size: 28px; color: rgba(255,255,255,0.9); margin-bottom: 20px; letter-spacing: 0.1em; }
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900;
+    color: #fff; margin-bottom: 14px;
+  }
+  .closing h2 em { font-style: italic; }
+  .closing > p { color: rgba(255,255,255,0.85); max-width: 500px; margin: 0 auto 32px; font-size: 1.05rem; }
+  .closing-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 40px; }
+  .closing-link {
+    display: inline-block;
+    background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff; text-decoration: none;
+    padding: 10px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .closing-link:hover { background: rgba(255,255,255,0.25); }
+  .closing-link.white { background: #fff; color: var(--terracotta); border-color: #fff; }
+  .closing-link.white:hover { background: rgba(255,255,255,0.9); }
+  .closing-byline { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  /* ── SOCIAL BAND ── */
+  .social-band {
+    background: var(--cream);
+    padding: 56px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .social-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .social-band h2 em { font-style: italic; color: var(--terracotta); }
+  .social-band p { color: var(--ink-med); max-width: 500px; margin: 0 auto 28px; font-size: 1rem; }
+  .social-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    color: var(--ink); text-decoration: none;
+    padding: 12px 22px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+  }
+  .social-link:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--terracotta); }
+  .social-link-sub { font-size: 12px; font-weight: 400; color: var(--ink-faint); display: block; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero, .teal-band, .social-band, .closing { padding-left: 24px; padding-right: 24px; }
+    .container { padding: 0 24px; }
+    .sticky-nav { padding: 0 16px; }
+    .step { grid-template-columns: 44px 1fr; gap: 0 14px; }
+    .step-num { width: 36px; height: 36px; font-size: 16px; }
+    .publish-band { padding: 24px; }
+    .publish-band-inner { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-crown">👑 👑 👑</div>
+  <h1>Build Your First App<br><em>with AI</em></h1>
+  <p class="hero-sub">Your at-home guide from the SPGB Buildathon — everything you need to keep building long after the event.</p>
+  <div class="hero-badges">
+    <span class="badge">No coding skills needed</span>
+    <span class="badge">5 free tools</span>
+    <span class="badge">AI Queens Society × March 2026</span>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#what-is">Vibe Coding</a>
+    <a href="#mvp">Skateboard First</a>
+    <a href="#tools">Your 5 Tools</a>
+    <a href="#app-ideas">App Ideas</a>
+    <a href="#the-steps">The Steps</a>
+    <a href="#credit-hacks">Credit Hacks</a>
+    <a href="#github-bolt">GitHub + Bolt</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </div>
+</nav>
+
+<!-- 1: VIBE CODING -->
+<section id="what-is">
+  <div class="container">
+    <p class="section-label">The Big Idea</p>
+    <h2 class="section-title">What is <em>Vibe Coding?</em></h2>
+    <p class="section-intro">Before AI, you needed a developer to build an app. Now you describe it in plain English, and the AI writes all the code. You own it, test it, and make it yours.</p>
+
+    <div class="callout terra">
+      <span class="callout-icon">💬</span>
+      <div class="callout-body">
+        <strong>The three-step shift</strong>
+        <ul>
+          <li><strong>Describe it</strong> — tell the AI what you want in everyday language, no jargon required</li>
+          <li><strong>AI writes the code</strong> — it builds the structure, logic, and interface behind the scenes</li>
+          <li><strong>You own it</strong> — test, refine, and make it exactly what you envisioned</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <span class="callout-icon">🔒</span>
+      <div class="callout-body">
+        <strong>What about my intellectual property?</strong>
+        <p>The technology that creates it is open source, but everything behind your account login stays private. On GitHub you can keep your repository private — no one else sees your code. And honestly? Your lived experience, creativity, and expertise are what make any app genuinely good. That part is irreplaceable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2: MVP -->
+<section id="mvp">
+  <div class="container">
+    <p class="section-label">Mindset</p>
+    <h2 class="section-title">Start with a Skateboard,<br><em>Not a Car</em></h2>
+    <p class="section-intro">The biggest mistake when vibe coding is starting too big. An MVP — Minimum Viable Product — is the simplest version of your idea that actually works.</p>
+
+    <div class="callout terra">
+      <span class="callout-icon">🛹</span>
+      <div class="callout-body">
+        <strong>The skateboard rule</strong>
+        <p>If you need to get from A to B, don't start by designing the car. Build a skateboard first — it works! — then a scooter, then add pedals. A working simple app beats a broken complex one every single time.</p>
+        <p style="margin-top:8px;"><strong>Skateboard → Scooter → Bike → Car</strong></p>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <span class="callout-icon">🧠</span>
+      <div class="callout-body">
+        <strong>How to find your app idea</strong>
+        <ul>
+          <li>Think about a source of <strong>friction</strong> in your daily life — at work, at home, or in your creative process</li>
+          <li>Ask yourself: "If I just had a system for this, it would be so much easier"</li>
+          <li>Pick <strong>one core problem</strong> — not an entire product suite</li>
+          <li>Start small: what is the single entry-level piece that actually solves the problem?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: TOOLS -->
+<section id="tools">
+  <div class="container">
+    <p class="section-label">Setup</p>
+    <h2 class="section-title">Your <em>5 Free Tools</em></h2>
+    <p class="section-intro">Sign up for all five before you start. Free versions work for everything in this guide — no payment needed.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-card-phase ph1">Phase 1 — Plan</div>
+        <div class="tool-name">Adobe PDF Spaces</div>
+        <div class="tool-desc">Generates your customized app prompt using Erika's pre-built templates. Start here.</div>
+        <a href="https://links.mileenddigital.com/app" target="_blank" class="tool-link">links.mileenddigital.com/app →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-phase ph1">Phase 1 — Plan</div>
+        <div class="tool-name">ChatGPT</div>
+        <div class="tool-desc">Erika's custom "Idea to App Prompt Generator" GPT turns your rough idea into a structured technical brief ready for Claude.</div>
+        <a href="https://links.mileenddigital.com/prd" target="_blank" class="tool-link">links.mileenddigital.com/prd →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-phase ph2">Phase 2 — Prototype</div>
+        <div class="tool-name">Claude</div>
+        <div class="tool-desc">Builds a clickable prototype before you spend a single Lovable credit. Free version works perfectly.</div>
+        <a href="https://claude.ai" target="_blank" class="tool-link">claude.ai →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-phase ph1">Phase 3 — Build</div>
+        <div class="tool-name">Lovable</div>
+        <div class="tool-desc">Turns your prompt + prototype into a real, publishable app. 5 free credits per day. The most user-friendly option.</div>
+        <a href="https://lovable.dev" target="_blank" class="tool-link">lovable.dev →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-phase ph1">Phase 3 — Backup</div>
+        <div class="tool-name">GitHub</div>
+        <div class="tool-desc">Saves your code as a backup and bridges Lovable to Bolt when you run out of credits.</div>
+        <a href="https://github.com" target="_blank" class="tool-link">github.com →</a>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-phase ph3">Phase 4 — Extend</div>
+        <div class="tool-name">Bolt</div>
+        <div class="tool-desc">When your Lovable credits run out, pull your code from GitHub into Bolt for 5 more free credits to keep building.</div>
+        <a href="https://bolt.new" target="_blank" class="tool-link">bolt.new →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: APP IDEAS -->
+<section id="app-ideas">
+  <div class="container">
+    <p class="section-label">Inspiration</p>
+    <h2 class="section-title">Don't Have an Idea Yet?<br><em>Start Here.</em></h2>
+    <p class="section-intro">Pick one of these three pre-built options. They're tried, tested, and ready to customize — and they'll walk you through the full process end to end.</p>
+
+    <div class="app-options">
+      <div class="app-card">
+        <div class="app-emoji">✨</div>
+        <div class="app-card-title">Gentle Habit Tracker</div>
+        <div class="app-problem">Problem: Hard to stay consistent without burning out or forgetting</div>
+        <div class="app-solution">Track up to 3 habits at your own pace, with daily check-ins and celebrations at 7, 14, and 21 days.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-emoji">🌿</div>
+        <div class="app-card-title">Menopause Symptom Tracker</div>
+        <div class="app-problem">Problem: Symptoms feel unpredictable and everything seems like perimenopause</div>
+        <div class="app-solution">Log daily symptoms, spot patterns over 90 days, and bring real data to your next doctor's appointment.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-emoji">⚡</div>
+        <div class="app-card-title">Energy Focus Planner</div>
+        <div class="app-problem">Problem: Traditional to-do lists don't account for how you actually feel right now</div>
+        <div class="app-solution">Tap your energy level and let the app surface the right tasks for how you're feeling in this moment.</div>
+      </div>
+    </div>
+
+    <a href="https://links.mileenddigital.com/app" target="_blank" class="link-chip">👑 Open Adobe PDF Spaces to get started →</a>
+
+    <hr class="fancy">
+
+    <p class="section-intro" style="margin-bottom:16px">Have your own idea? Great — just apply the skateboard rule. What's the single smallest version that solves the core problem?</p>
+
+    <div class="callout teal">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Real examples from the room</strong>
+        <ul>
+          <li><em>"What's for dinner?"</em> → A meal planner with 5 preset dinners using pantry staples</li>
+          <li><em>"I keep forgetting people's birthdays"</em> → A personal CRM that nudges you when to reach out</li>
+          <li><em>"Clients always ask what neighborhood to live in"</em> → A neighborhood matchmaker with lifestyle questions</li>
+          <li><em>"I need a stress release idea right now"</em> → A randomized activity picker by energy type</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: THE STEPS -->
+<section id="the-steps">
+  <div class="container">
+    <p class="section-label">The Process</p>
+    <h2 class="section-title">Build Your App:<br><em>Step by Step</em></h2>
+    <p class="section-intro">Follow these in order. It looks like a lot — but you only do each thing once, and the AI does the heavy lifting at every stage.</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Generate your prompt in Adobe PDF Spaces</div>
+          <div class="step-body">
+            <p>Go to Erika's Adobe PDF Space. Click <strong>Notes</strong> in the sidebar and choose your app type. Click the three dots → <strong>Copy</strong>.</p>
+            <p>Paste it into the chat window at the bottom. Fill in all the blanks — app name, tone, colors, style — then hit Enter. Adobe AI generates your customized prompt. Copy the whole thing.</p>
+            <a href="https://links.mileenddigital.com/app" target="_blank" class="link-chip">🔗 Open Adobe PDF Spaces</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Turn it into a technical brief with ChatGPT</div>
+          <div class="step-body">
+            <p>Open the <strong>Idea to App Prompt Generator</strong> — Erika's custom GPT. Paste your Adobe output. ChatGPT will ask clarifying questions. Answer in plain language, keeping the skateboard rule in mind: stay small, stay focused.</p>
+            <p>When you're done, ask it: <em>"I need a final prompt for a prototype."</em> Copy the output — that's your build prompt.</p>
+            <div class="callout terra" style="margin-top:12px">
+              <span class="callout-icon">⚠️</span>
+              <div class="callout-body">
+                <strong>Free ChatGPT: watch your message count.</strong>
+                <p>If you're running low, ask for the final prompt before you hit the limit. You can also paste your Adobe prompt directly into Claude and ask it to help you refine it instead.</p>
+              </div>
+            </div>
+            <a href="https://links.mileenddigital.com/prd" target="_blank" class="link-chip">🔗 Open Idea to App Prompt Generator</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Build a clickable prototype with Claude</div>
+          <div class="step-body">
+            <p>Go to <strong>claude.ai</strong> (free version is fine). Paste your build prompt with this prefix:</p>
+            <div class="snippet">I am vibe coding an app based on these specifications. Build me a prototype.</div>
+            <p>Claude writes the code and shows a clickable prototype in the right panel. Click through every screen, test everything. Chat with Claude to refine it — bundle all your changes into one message to be efficient.</p>
+            <p>When you're happy, grab two things:</p>
+            <ol>
+              <li>The <strong>HTML file</strong> — click the file tile in the left sidebar to download it</li>
+              <li>A <strong>Lovable-ready prompt</strong> — ask Claude: <em>"Give me a simple prompt for Lovable for this app."</em></li>
+            </ol>
+            <a href="https://claude.ai" target="_blank" class="link-chip">🔗 Open Claude</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Build your real app in Lovable</div>
+          <div class="step-body">
+            <p>Go to <strong>lovable.dev</strong>. This is where your prototype becomes a real, working, publishable app.</p>
+            <p><strong>Use Plan Mode first — it's how you save credits:</strong></p>
+            <ol>
+              <li>Make sure <strong>Plan Mode</strong> is selected (it turns blue)</li>
+              <li>Paste your Claude-generated Lovable prompt into the chat</li>
+              <li>Attach your downloaded HTML file as additional context</li>
+              <li>Hit Go — Lovable drafts a plan, no credit spent yet</li>
+              <li>Read through the plan to make sure it's right</li>
+              <li>Click <strong>Accept</strong> to approve the plan — this triggers the build and uses one credit</li>
+            </ol>
+
+            <div class="callout gold" style="margin-top:14px">
+              <span class="callout-icon">👑</span>
+              <div class="callout-body">
+                <strong>How credits actually work</strong>
+                <p>Every time you click <strong>Accept</strong>, Lovable switches to Build Mode and spends one credit to execute the plan. After it builds, <strong>switch back to Plan Mode</strong> to have free back-and-forth conversations and plan your next round of changes. Then Accept again when you're ready. Plan Mode = free. Accept = one credit.</p>
+              </div>
+            </div>
+
+            <div class="callout terra" style="margin-top:12px">
+              <span class="callout-icon">🚨</span>
+              <div class="callout-body">
+                <strong>Lovable will try to get you to upgrade.</strong>
+                <p>Click Skip whenever it prompts you. The free tier is enough to build and publish a real app today.</p>
+              </div>
+            </div>
+
+            <p style="margin-top:12px"><strong>Testing is always free.</strong> Clicking around in the right-hand preview panel never costs a credit. Test everything before you decide what to fix and Accept.</p>
+            <a href="https://lovable.dev" target="_blank" class="link-chip">🔗 Open Lovable</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Publish and add it to your phone</div>
+          <div class="step-body">
+            <p>Click <strong>Publish</strong> in Lovable and rename the URL to match your app — it'll be <code style="font-size:13px; background:#f0ebe4; padding:2px 7px; border-radius:4px; color: var(--terracotta);">yourappname.lovable.app</code>.</p>
+            <p>Under <strong>Edit Settings → Website Info</strong> you can change the icon, title, and the preview image that shows when someone shares the link.</p>
+            <p><strong>To install it on your phone like a real app:</strong></p>
+            <ol>
+              <li>Open the app URL in <strong>Safari</strong> on your iPhone</li>
+              <li>Tap the <strong>Share icon</strong> (square with an arrow at the bottom)</li>
+              <li>Tap <strong>Add to Home Screen</strong></li>
+            </ol>
+            <p>It shows up on your home screen just like any other app. ✨ Text yourself the link to make it easy to find.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLISH REMINDER BAND -->
+<div class="publish-band">
+  <div class="publish-band-inner">
+    <span class="publish-icon">🚀</span>
+    <div class="publish-body">
+      <h3>Every change needs a fresh Publish</h3>
+      <p>This is easy to forget: every time you make updates and want them to go live, you need to hit <strong>Publish</strong> again in Lovable. When you publish, your app updates instantly for <em>all</em> of your users. So test first, then publish when you're happy. Think of it like pushing a deploy — nothing is live until you hit that button.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 6: CREDIT HACKS -->
+<section id="credit-hacks">
+  <div class="container">
+    <p class="section-label">Pro Tips</p>
+    <h2 class="section-title">Make Every Credit <em>Count</em></h2>
+    <p class="section-intro">You get 5 Lovable credits per day. Here's how to squeeze maximum value out of every single one.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-letter">A</div>
+        <h4>Always start in Plan Mode</h4>
+        <p>Plan Mode drafts a build plan without spending a credit. Read it, make sure it covers what you want, then Accept when you're confident.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-letter">B</div>
+        <h4>Stack your prompts</h4>
+        <p>Don't ask for one change at a time. Bundle everything — "change the button to green, add a back button on screen 2, and make the font larger" — into one plan. One Accept, many changes.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-letter">C</div>
+        <h4>Use Plan Mode to iterate for free</h4>
+        <p>After each build, switch back to Plan Mode for free conversations. Plan your next round of changes fully before you Accept again. Plan is free. Accept costs one credit.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-letter">D</div>
+        <h4>Credits reset every day</h4>
+        <p>Run out? Just wait. Your 5 credits reset 24 hours from when you last used them. Build gradually over a few days to stay completely free.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-letter">E</div>
+        <h4>The upgrade + cancel trick</h4>
+        <p>Upgrade to the paid plan ($25/month), then <em>immediately cancel</em>. You keep the full month. When you downgrade, your app stays live — you just go back to 5 credits/day.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-letter">F</div>
+        <h4>Testing is always free</h4>
+        <p>Clicking around inside the right-hand preview panel never spends credits. Test to your heart's content, then plan and build once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7: GITHUB + BOLT -->
+<section id="github-bolt">
+  <div class="container">
+    <p class="section-label">Optional — When You Run Out</p>
+    <h2 class="section-title">Extending Credits with<br><em>GitHub + Bolt</em></h2>
+    <p class="section-intro">Ran out of Lovable credits but not done building? Here's how to keep going — and how to come back to Lovable when you're ready to publish.</p>
+
+    <div class="callout teal">
+      <span class="callout-icon">🔄</span>
+      <div class="callout-body">
+        <strong>How the loop works</strong>
+        <p><strong>Lovable</strong> (builds + hosts) → <strong>GitHub</strong> (saves a backup) → <strong>Bolt</strong> (5 more free credits) → <strong>back to Lovable to publish</strong></p>
+      </div>
+    </div>
+
+    <div class="steps" style="margin-top:28px">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Connect GitHub inside Lovable</div>
+          <div class="step-body">
+            <p>In Lovable, find <strong>Sync your project to GitHub</strong>. Click Connect GitHub and authorize it. This saves all your app's code to a private GitHub repository — think of it as a cloud backup of everything you've built.</p>
+            <a href="https://github.com" target="_blank" class="link-chip outline">Create a free GitHub account →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Pull your project into Bolt and keep building</div>
+          <div class="step-body">
+            <p>Go to <strong>bolt.new</strong> and sign in with your GitHub account. Choose <strong>Start from GitHub</strong>, then select your repository. Bolt imports everything from Lovable — you now have 5 more free credits to keep going.</p>
+            <a href="https://bolt.new" target="_blank" class="link-chip outline">Open Bolt →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Return to Lovable to publish</div>
+          <div class="step-body">
+            <p>When you're done making changes in Bolt, push your updates back to GitHub. Then return to Lovable, sync the latest code, and publish from there.</p>
+            <div class="callout teal" style="margin-top:12px">
+              <span class="callout-icon">👑</span>
+              <div class="callout-body">
+                <strong>Why publish from Lovable — not Bolt?</strong>
+                <p>Lovable hosts your app's database and user authentication. Publishing from Bolt means those systems run in two places, which causes conflicts and broken logins. Lovable is your home base. Bolt is the workshop when you need extra credits — but always come home to publish.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 8: TROUBLESHOOTING -->
+<section id="troubleshooting">
+  <div class="container">
+    <p class="section-label">When Things Go Wrong</p>
+    <h2 class="section-title">You've Got This.<br><em>Troubleshooting Guide.</em></h2>
+    <p class="section-intro">Every builder hits roadblocks. That's not failure — that's the process. Here's how to get unstuck.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>App not building?</h4>
+        <p>Double-check your prompt. Be specific about what you want. Shorter, clearer prompts often outperform long complex ones.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Unexpected layout?</h4>
+        <p>Switch back to Plan Mode and describe exactly what you expected vs. what appeared. Ask Lovable to fix just that one specific thing before accepting a full rebuild.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Something broken?</h4>
+        <p>Tell Lovable exactly what's broken and where. It often auto-fixes. If not, check the left sidebar — you can roll back to any previous version.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Running out of credits?</h4>
+        <p>Stack all remaining changes into one well-planned Accept. Then either connect GitHub → Bolt to keep going, or wait for your daily reset tomorrow.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Claude prototype blank?</h4>
+        <p>Try opening the prototype in a new browser tab. The inline preview sometimes has trouble rendering — your content is still there, it just needs more space.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Completely stuck?</h4>
+        <p>Tell Claude or ChatGPT exactly what happened: "I did X and now Y is broken. What should I try?" AI is surprisingly good at debugging its own output.</p>
+      </div>
+    </div>
+
+    <div class="callout terra" style="margin-top:32px">
+      <span class="callout-icon">👑</span>
+      <div class="callout-body">
+        <strong>The most important troubleshooting tip</strong>
+        <p>Ask for help. Every builder in that room hit a wall at some point. Reach out to the community, tag Erika, or just Google it. You are not alone in this — and you're definitely not the first person to see that error message.</p>
+      </div>
+    </div>
+
+    <hr class="fancy">
+
+    <p class="section-label" style="margin-top:8px">Keep the Momentum</p>
+    <h3 class="section-title" style="font-size:1.6rem">Reflect + Keep <em>Building</em></h3>
+
+    <div class="callout gold">
+      <span class="callout-icon">✨</span>
+      <div class="callout-body">
+        <strong>Three questions from the show-and-tell</strong>
+        <ul>
+          <li>What does your app do, and what problem does it solve?</li>
+          <li>What would you add to it with more time?</li>
+          <li>What surprised you most about the building process?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout teal" style="margin-top:16px">
+      <span class="callout-icon">👑</span>
+      <div class="callout-body">
+        <strong>More events coming from AI Queens</strong>
+        <p>The Buildathon isn't a one-time thing. More community build events are in the works — including a potential <em>Wine &amp; Coding</em> night. Stay connected to be the first to know.</p>
+        <p style="margin-top:8px;"><a href="https://www.aiqueens.com" target="_blank">Follow along at aiqueens.com →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL BAND -->
+<div class="social-band">
+  <h2>Built something? <em>Show it off.</em></h2>
+  <p>Tag Erika on LinkedIn or Instagram when you post about your app or share your experience — she wants to see what you built!</p>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/ejstanley" target="_blank" class="social-link">
+      <span>💼</span>
+      <span>
+        LinkedIn
+        <span class="social-link-sub">linkedin.com/in/ejstanley</span>
+      </span>
+    </a>
+    <a href="https://www.instagram.com/erikatheaiqueen" target="_blank" class="social-link">
+      <span>📸</span>
+      <span>
+        Instagram
+        <span class="social-link-sub">@erikatheaiqueen</span>
+      </span>
+    </a>
+    <a href="https://www.aiqueens.com" target="_blank" class="social-link">
+      <span>👑</span>
+      <span>
+        AI Queens Society
+        <span class="social-link-sub">aiqueens.com</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<!-- TEAL RESOURCES BAND -->
+<div class="teal-band">
+  <h2>All your links, <em>in one place</em></h2>
+  <p>Bookmark this page and come back whenever you're building. Everything you need is right here.</p>
+  <div class="teal-band-links">
+    <a href="https://links.mileenddigital.com/app" target="_blank" class="teal-band-link white">👑 Adobe PDF Spaces</a>
+    <a href="https://links.mileenddigital.com/prd" target="_blank" class="teal-band-link">💬 Idea to App GPT</a>
+    <a href="https://claude.ai" target="_blank" class="teal-band-link">🤖 Claude</a>
+    <a href="https://lovable.dev" target="_blank" class="teal-band-link">🛠 Lovable</a>
+    <a href="https://bolt.new" target="_blank" class="teal-band-link">⚡ Bolt</a>
+    <a href="https://github.com" target="_blank" class="teal-band-link">🐙 GitHub</a>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<footer class="closing">
+  <div class="closing-crown">👑 👑 👑</div>
+  <h2>You're a builder <em>now.</em></h2>
+  <p>You proved you can create something from nothing. You turned an idea into a working application. That's powerful. That's you. Post about it. Celebrate this milestone.</p>
+  <div class="closing-links">
+    <a href="https://www.aiqueens.com" target="_blank" class="closing-link white">Visit AI Queens Society</a>
+    <a href="https://www.instagram.com/erikatheaiqueen" target="_blank" class="closing-link">@erikatheaiqueen</a>
+    <a href="https://www.linkedin.com/in/ejstanley" target="_blank" class="closing-link">Connect on LinkedIn</a>
+  </div>
+  <p class="closing-byline">Hosted by Erika Stanley · Mile End Digital · AI Queens Society · March 24, 2026</p>
+</footer>
+
+</body>
+</html>
